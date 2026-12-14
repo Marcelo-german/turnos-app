@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { login } from "../services/auth";
+import { useNavigate, Navigate } from "react-router-dom";
+import { login, usuarioActual } from "../services/auth";
 
 function Login() {
   // 1. ESTADOS: lo que escribe el usuario, el error y si está cargando
@@ -27,11 +27,15 @@ function Login() {
     }
   };
 
-  // 4. LO QUE SE VE EN PANTALLA
+  // 4. Si ya hay sesión, no mostramos el formulario: vamos a servicios
+  if (usuarioActual()) {
+    return <Navigate to="/servicios" />;
+  }
+
+  // 5. LO QUE SE VE EN PANTALLA
   return (
     <div className="flex min-h-[80vh] items-center justify-center px-6">
       <div className="w-full max-w-md rounded-2xl border border-neutral-800 bg-neutral-900 p-8 shadow-2xl">
-        {/* 5. Título */}
         <h1 className="text-center text-3xl font-light tracking-widest text-amber-400">
           INGRESAR
         </h1>
@@ -39,7 +43,6 @@ function Login() {
           Entrá para reservar tu turno
         </p>
 
-        {/* 6. Formulario */}
         <form onSubmit={manejarEnvio} className="mt-8 space-y-4">
           <div>
             <label className="mb-1 block text-sm text-neutral-300">
@@ -67,14 +70,12 @@ function Login() {
             />
           </div>
 
-          {/* 7. Mensaje de error */}
           {error && (
             <p className="rounded-lg bg-red-950 px-4 py-2 text-sm text-red-400">
               {error}
             </p>
           )}
 
-          {/* 8. Botón */}
           <button
             type="submit"
             disabled={cargando}
